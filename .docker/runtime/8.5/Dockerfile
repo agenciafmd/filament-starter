@@ -91,7 +91,7 @@ RUN --mount=type=cache,target=/composer/cache,uid=33,gid=33 \
 
 COPY --chown=www-data:www-data . .
 
-RUN composer dump-autoload --no-dev --optimize --no-cache
+RUN composer dump-autoload --no-dev --classmap-authoritative --no-cache
 
 USER root
 

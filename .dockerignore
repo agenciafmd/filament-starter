@@ -4,7 +4,7 @@
 
 # Dependências do host: a imagem de produção instala as próprias
 vendor
-node_modules
+**/node_modules
 
 # Arquivos que não rodam em produção
 tests
@@ -13,6 +13,7 @@ tests
 .ai
 *.md
 _ide_helper*.php
+.phpstorm.meta.php
 phpstan.neon
 rector.php
 pint.json
