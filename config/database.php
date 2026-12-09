@@ -175,6 +175,13 @@ return [
             'password' => env('REDIS_PASSWORD'),
             'port' => env('REDIS_PORT', '6379'),
             'database' => env('REDIS_CACHE_DB', '1'),
+            /*
+             * Compressão só na conexão do cache: o driver de fila redis não suporta
+             * as opções `serializer` e `compression`. O Laravel já serializa os valores.
+             * `pack_ignore_numbers` mantém os números sem compressão, para o increment().
+             */
+            'compression' => defined('Redis::COMPRESSION_LZ4') ? Redis::COMPRESSION_LZ4 : 0,
+            'pack_ignore_numbers' => true,
             'max_retries' => env('REDIS_MAX_RETRIES', 3),
             'backoff_algorithm' => env('REDIS_BACKOFF_ALGORITHM', 'decorrelated_jitter'),
             'backoff_base' => env('REDIS_BACKOFF_BASE', 100),
