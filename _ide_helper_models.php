@@ -171,6 +171,87 @@ namespace Agenciafmd\Admix\Models{
 	final class User extends \Eloquent implements \OwenIt\Auditing\Contracts\Auditable, \Filament\Models\Contracts\FilamentUser, \Filament\Models\Contracts\HasAvatar, \Filament\Models\Contracts\HasDefaultTenant, \Filament\Models\Contracts\HasTenants, \Illuminate\Contracts\Auth\MustVerifyEmail {}
 }
 
+namespace Agenciafmd\Articles\Models{
+/**
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \OwenIt\Auditing\Models\Audit> $audits
+ * @property-read int|null $audits_count
+ * @property-read \Filament\Forms\Components\RichEditor\RichContentRenderer $front_content
+ * @property-read string $url
+ * @method static \Agenciafmd\Articles\Database\Factories\ArticleFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Article isActive()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Article newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Article newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Article onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Article query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Article sort()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Article withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Article withoutTrashed()
+ */
+	final class Article extends \Eloquent implements \OwenIt\Auditing\Contracts\Auditable {}
+}
+
+namespace Agenciafmd\Banners\Models{
+/**
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \OwenIt\Auditing\Models\Audit> $audits
+ * @property-read int|null $audits_count
+ * @method static \Agenciafmd\Banners\Database\Factories\BannerFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Banner isActive()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Banner newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Banner newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Banner onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Banner query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Banner sort()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Banner withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Banner withoutTrashed()
+ */
+	final class Banner extends \Eloquent implements \OwenIt\Auditing\Contracts\Auditable {}
+}
+
+namespace Agenciafmd\BigNumbers\Models{
+/**
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \OwenIt\Auditing\Models\Audit> $audits
+ * @property-read int|null $audits_count
+ * @method static \Agenciafmd\BigNumbers\Database\Factories\BigNumberFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BigNumber isActive()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BigNumber newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BigNumber newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BigNumber onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BigNumber query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BigNumber sort()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BigNumber withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BigNumber withoutTrashed()
+ */
+	final class BigNumber extends \Eloquent implements \OwenIt\Auditing\Contracts\Auditable {}
+}
+
+namespace Agenciafmd\Faqs\Models{
+/**
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \OwenIt\Auditing\Models\Audit> $audits
+ * @property-read int|null $audits_count
+ * @property-read \Filament\Forms\Components\RichEditor\RichContentRenderer $front_description
+ * @method static \Agenciafmd\Faqs\Database\Factories\FaqFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Faq isActive()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Faq newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Faq newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Faq onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Faq query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Faq sort()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Faq withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Faq withoutTrashed()
+ */
+	final class Faq extends \Eloquent implements \OwenIt\Auditing\Contracts\Auditable {}
+}
+
+namespace Agenciafmd\HttpLogs\Models{
+/**
+ * @method static \Agenciafmd\HttpLogs\Database\Factories\HttpLogFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|HttpLog newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|HttpLog newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|HttpLog query()
+ */
+	final class HttpLog extends \Eloquent {}
+}
+
 namespace Agenciafmd\Leads\Models{
 /**
  * @property int $id
@@ -206,6 +287,23 @@ namespace Agenciafmd\Leads\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Lead withoutTrashed()
  */
 	final class Lead extends \Eloquent implements \OwenIt\Auditing\Contracts\Auditable {}
+}
+
+namespace Agenciafmd\Partners\Models{
+/**
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \OwenIt\Auditing\Models\Audit> $audits
+ * @property-read int|null $audits_count
+ * @method static \Agenciafmd\Partners\Database\Factories\PartnerFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Partner isActive()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Partner newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Partner newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Partner onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Partner query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Partner sort()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Partner withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Partner withoutTrashed()
+ */
+	final class Partner extends \Eloquent implements \OwenIt\Auditing\Contracts\Auditable {}
 }
 
 namespace Agenciafmd\Postal\Models{
@@ -249,5 +347,39 @@ namespace Agenciafmd\Postal\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Postal withoutTrashed()
  */
 	final class Postal extends \Eloquent implements \OwenIt\Auditing\Contracts\Auditable {}
+}
+
+namespace Agenciafmd\Redirects\Models{
+/**
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \OwenIt\Auditing\Models\Audit> $audits
+ * @property-read int|null $audits_count
+ * @method static \Agenciafmd\Redirects\Database\Factories\RedirectFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Redirect isActive()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Redirect newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Redirect newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Redirect onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Redirect query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Redirect sort()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Redirect withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Redirect withoutTrashed()
+ */
+	final class Redirect extends \Eloquent implements \OwenIt\Auditing\Contracts\Auditable {}
+}
+
+namespace Agenciafmd\Testimonials\Models{
+/**
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \OwenIt\Auditing\Models\Audit> $audits
+ * @property-read int|null $audits_count
+ * @method static \Agenciafmd\Testimonials\Database\Factories\TestimonialFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial isActive()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial sort()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial withoutTrashed()
+ */
+	final class Testimonial extends \Eloquent implements \OwenIt\Auditing\Contracts\Auditable {}
 }
 
