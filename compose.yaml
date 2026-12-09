@@ -79,6 +79,8 @@ services:
             timeout: 5s
     redis:
         image: 'valkey/valkey:8-alpine'
+        # Só o cache usa o Redis: ao chegar no limite, descarta as chaves menos usadas em vez de recusar gravações
+        command: ['valkey-server', '--maxmemory', '${REDIS_MAXMEMORY:-256mb}', '--maxmemory-policy', 'allkeys-lru']
         restart: unless-stopped
         ports:
             - '${FORWARD_REDIS_PORT:-6381}:6379'
