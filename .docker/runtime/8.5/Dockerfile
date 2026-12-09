@@ -25,11 +25,14 @@ RUN apt-get update \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# Binários usados na otimização das imagens (spatie/image-optimizer) e dos vídeos (pbmedia/laravel-ffmpeg) enviados
+# Binários usados na otimização das imagens enviadas (spatie/image-optimizer)
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends jpegoptim optipng pngquant gifsicle webp libavif-bin ffmpeg \
+    && apt-get install -y --no-install-recommends jpegoptim optipng pngquant gifsicle webp libavif-bin \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
+
+# FFmpeg e FFprobe estáticos para a otimização dos vídeos enviados (pbmedia/laravel-ffmpeg), que exige a versão 9.0 ou mais nova; o Debian trixie só tem a 7.1
+COPY --from=mwader/static-ffmpeg:9.1 /ffmpeg /ffprobe /usr/local/bin/
 
 RUN install-php-extensions intl imagick bcmath sockets
 
