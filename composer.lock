@@ -12,12 +12,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/agenciafmd/filament-admix.git",
-                "reference": "c743cf7e9d78f7124fbe216e4e400498252abf71"
+                "reference": "4e5410550981b52a3c11cc395549ed238c083d46"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/agenciafmd/filament-admix/zipball/c743cf7e9d78f7124fbe216e4e400498252abf71",
-                "reference": "c743cf7e9d78f7124fbe216e4e400498252abf71",
+                "url": "https://api.github.com/repos/agenciafmd/filament-admix/zipball/4e5410550981b52a3c11cc395549ed238c083d46",
+                "reference": "4e5410550981b52a3c11cc395549ed238c083d46",
                 "shasum": ""
             },
             "require": {
@@ -68,8 +68,8 @@
                 "issues": "https://github.com/agenciafmd/filament-admix/issues",
                 "source": "https://github.com/agenciafmd/filament-admix/tree/master"
             },
-            "time": "2026-12-09T17:51:20+00:00",
-            "published-time": "2026-12-09T18:04:24+00:00"
+            "time": "2026-12-09T18:57:23+00:00",
+            "published-time": "2026-12-09T18:58:08+00:00"
         },
         {
             "name": "agenciafmd/filament-leads",
@@ -227,7 +227,7 @@
         },
         {
             "name": "agenciafmd/frontend",
-            "version": "dev-master",
+            "version": "2.x-dev",
             "dist": {
                 "type": "path",
                 "url": "packages/agenciafmd/frontend",
