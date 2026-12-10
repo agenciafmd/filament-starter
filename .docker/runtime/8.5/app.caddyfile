@@ -42,6 +42,16 @@ header @pdf Cache-Control "public, max-age=31536000"
 # Redireciona qualquer index.php (/index.php, /blog/index.php) para o caminho sem ele, evitando
 # conteúdo duplicado. O caminho antes e depois do index.php não pode começar com "/", "\" ou
 # espaço, para o Location relativo não virar outro host.
+#
+# O index.php de uma pasta, sem nada depois (/blog/index.php), vai direto para /blog, sem passar
+# pelo /blog/ e pelo redirect da barra no final. Precisa vir antes do @indexphp-any, porque os
+# dois casam com esse caminho e vale o primeiro redir.
+@indexphp-dir {
+	method GET HEAD
+	path_regexp indexphpdir ^(/[^/\x5c\s][^\x00-\x1f\x7f]*?)/index\.php/?$
+}
+redir @indexphp-dir {re.indexphpdir.1}{?query} 301
+
 @indexphp-any {
 	method GET HEAD
 	path_regexp indexphpany ^(/(?:[^/\x5c\s][^\x00-\x1f\x7f]*/)?)index\.php(?:/([^/\x5c\s][^\x00-\x1f\x7f]*)?)?$
