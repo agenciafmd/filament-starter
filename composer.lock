@@ -12,12 +12,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/agenciafmd/filament-admix.git",
-                "reference": "4e5410550981b52a3c11cc395549ed238c083d46"
+                "reference": "14c56f40fa3f332253e51785fdf550ab623de589"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/agenciafmd/filament-admix/zipball/4e5410550981b52a3c11cc395549ed238c083d46",
-                "reference": "4e5410550981b52a3c11cc395549ed238c083d46",
+                "url": "https://api.github.com/repos/agenciafmd/filament-admix/zipball/14c56f40fa3f332253e51785fdf550ab623de589",
+                "reference": "14c56f40fa3f332253e51785fdf550ab623de589",
                 "shasum": ""
             },
             "require": {
@@ -68,8 +68,8 @@
                 "issues": "https://github.com/agenciafmd/filament-admix/issues",
                 "source": "https://github.com/agenciafmd/filament-admix/tree/master"
             },
-            "time": "2026-12-09T18:57:23+00:00",
-            "published-time": "2026-12-09T18:58:08+00:00"
+            "time": "2026-12-10T00:51:08+00:00",
+            "published-time": "2026-12-10T00:51:39+00:00"
         },
         {
             "name": "agenciafmd/filament-leads",
@@ -77,12 +77,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/agenciafmd/filament-leads.git",
-                "reference": "27eb0dafdfdb2e61fadf4c7fda8d90a44db040b6"
+                "reference": "ea7306495132ef7ff7e267580f4df1f4ea129a59"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/agenciafmd/filament-leads/zipball/27eb0dafdfdb2e61fadf4c7fda8d90a44db040b6",
-                "reference": "27eb0dafdfdb2e61fadf4c7fda8d90a44db040b6",
+                "url": "https://api.github.com/repos/agenciafmd/filament-leads/zipball/ea7306495132ef7ff7e267580f4df1f4ea129a59",
+                "reference": "ea7306495132ef7ff7e267580f4df1f4ea129a59",
                 "shasum": ""
             },
             "require": {
@@ -94,6 +94,9 @@
                 "laravel": {
                     "providers": [
                         "Agenciafmd\\Leads\\Providers\\LeadServiceProvider"
+                    ],
+                    "filament-admix-plugins": [
+                        "Agenciafmd\\Leads\\LeadsPlugin"
                     ]
                 }
             },
@@ -119,8 +122,8 @@
                 "issues": "https://github.com/agenciafmd/filament-leads/issues",
                 "source": "https://github.com/agenciafmd/filament-leads/tree/master"
             },
-            "time": "2026-11-12T16:42:11+00:00",
-            "published-time": "2026-11-18T19:14:46+00:00"
+            "time": "2026-12-10T00:31:53+00:00",
+            "published-time": "2026-12-10T00:44:47+00:00"
         },
         {
             "name": "agenciafmd/filament-postal",
@@ -128,12 +131,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/agenciafmd/filament-postal.git",
-                "reference": "53d240bb4b2b82af95a174082e89665a2e07cc58"
+                "reference": "4f503f81c0e05e5ed386c528245358b93f61e514"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/agenciafmd/filament-postal/zipball/53d240bb4b2b82af95a174082e89665a2e07cc58",
-                "reference": "53d240bb4b2b82af95a174082e89665a2e07cc58",
+                "url": "https://api.github.com/repos/agenciafmd/filament-postal/zipball/4f503f81c0e05e5ed386c528245358b93f61e514",
+                "reference": "4f503f81c0e05e5ed386c528245358b93f61e514",
                 "shasum": ""
             },
             "require": {
@@ -145,6 +148,9 @@
                 "laravel": {
                     "providers": [
                         "Agenciafmd\\Postal\\Providers\\PostalServiceProvider"
+                    ],
+                    "filament-admix-plugins": [
+                        "Agenciafmd\\Postal\\PostalPlugin"
                     ]
                 }
             },
@@ -170,8 +176,8 @@
                 "issues": "https://github.com/agenciafmd/filament-postal/issues",
                 "source": "https://github.com/agenciafmd/filament-postal/tree/master"
             },
-            "time": "2026-11-12T16:42:11+00:00",
-            "published-time": "2026-11-18T19:14:55+00:00"
+            "time": "2026-12-09T22:30:05+00:00",
+            "published-time": "2026-12-09T22:31:41+00:00"
         },
         {
             "name": "agenciafmd/filament-settings",
@@ -179,12 +185,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/agenciafmd/filament-settings.git",
-                "reference": "f2e01379c0705cfb74f97aec73fc7532c292d88a"
+                "reference": "08bec3c8f845656b1029cfbcb72a13aeadda5a38"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/agenciafmd/filament-settings/zipball/f2e01379c0705cfb74f97aec73fc7532c292d88a",
-                "reference": "f2e01379c0705cfb74f97aec73fc7532c292d88a",
+                "url": "https://api.github.com/repos/agenciafmd/filament-settings/zipball/08bec3c8f845656b1029cfbcb72a13aeadda5a38",
+                "reference": "08bec3c8f845656b1029cfbcb72a13aeadda5a38",
                 "shasum": ""
             },
             "require": {
@@ -197,6 +203,9 @@
                 "laravel": {
                     "providers": [
                         "Agenciafmd\\Settings\\Providers\\SettingsServiceProvider"
+                    ],
+                    "filament-admix-plugins": [
+                        "Agenciafmd\\Settings\\SettingsPlugin"
                     ]
                 }
             },
@@ -222,8 +231,8 @@
                 "issues": "https://github.com/agenciafmd/filament-settings/issues",
                 "source": "https://github.com/agenciafmd/filament-settings/tree/master"
             },
-            "time": "2026-12-09T17:51:25+00:00",
-            "published-time": "2026-12-09T18:04:25+00:00"
+            "time": "2026-12-09T22:30:05+00:00",
+            "published-time": "2026-12-09T22:33:24+00:00"
         },
         {
             "name": "agenciafmd/frontend",
@@ -385,12 +394,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/agenciafmd/laravel-support.git",
-                "reference": "87663f107c7ea433406399aebe32b88574fc3287"
+                "reference": "42e7f8ac02d7a5f51fb2a5bf69ff9d338ca7bb92"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/agenciafmd/laravel-support/zipball/87663f107c7ea433406399aebe32b88574fc3287",
-                "reference": "87663f107c7ea433406399aebe32b88574fc3287",
+                "url": "https://api.github.com/repos/agenciafmd/laravel-support/zipball/42e7f8ac02d7a5f51fb2a5bf69ff9d338ca7bb92",
+                "reference": "42e7f8ac02d7a5f51fb2a5bf69ff9d338ca7bb92",
                 "shasum": ""
             },
             "require": {
@@ -441,8 +450,8 @@
                 "issues": "https://github.com/agenciafmd/laravel-support/issues",
                 "source": "https://github.com/agenciafmd/laravel-support/tree/master"
             },
-            "time": "2026-12-09T19:31:21+00:00",
-            "published-time": "2026-12-09T19:31:38+00:00"
+            "time": "2026-12-10T00:51:23+00:00",
+            "published-time": "2026-12-10T00:51:52+00:00"
         },
         {
             "name": "agenciafmd/laravel-turbo",
@@ -15619,12 +15628,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/Roave/SecurityAdvisories.git",
-                "reference": "3833f49e4bd526fef1ffb600a4662c5d5a5b4f26"
+                "reference": "8b8be0af14acfb33fd07a9acd41cb52938264731"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Roave/SecurityAdvisories/zipball/3833f49e4bd526fef1ffb600a4662c5d5a5b4f26",
-                "reference": "3833f49e4bd526fef1ffb600a4662c5d5a5b4f26",
+                "url": "https://api.github.com/repos/Roave/SecurityAdvisories/zipball/8b8be0af14acfb33fd07a9acd41cb52938264731",
+                "reference": "8b8be0af14acfb33fd07a9acd41cb52938264731",
                 "shasum": ""
             },
             "conflict": {
@@ -16251,7 +16260,7 @@
                 "neos/neos": "<8.3.37|>=8.4,<8.4.10|>=9,<9.0.20|>=9.1,<9.1.12|>=9.2,<9.2.2",
                 "neos/swiftmailer": "<5.4.5",
                 "neos/workspace-ui": "<8.3.37|>=8.4,<8.4.10|>=9,<9.0.20|>=9.1,<9.1.12|>=9.2,<9.2.2",
-                "nesbot/carbon": "<2.72.6|>=3,<3.8.4",
+                "nesbot/carbon": "<=3.15.1",
                 "netcarver/textile": "<4.1.10",
                 "netgen/tagsbundle": ">=3.4,<3.4.11|>=4,<4.0.15",
                 "nette/application": ">=2,<2.0.19|>=2.1,<2.1.13|>=2.2,<2.2.10|>=2.3,<2.3.14|>=2.4,<2.4.16|>=3,<3.0.6",
@@ -16857,8 +16866,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-09T09:53:01+00:00",
-            "published-time": "2026-12-09T09:53:05+00:00"
+            "time": "2026-12-10T00:36:37+00:00",
+            "published-time": "2026-12-10T00:36:42+00:00"
         },
         {
             "name": "sebastian/cli-parser",
