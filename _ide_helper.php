@@ -25951,30 +25951,373 @@ namespace Livewire {
 
 namespace ProtoneMedia\LaravelFFMpeg\Support {
     /**
-     * @method static \ProtoneMedia\LaravelFFMpeg\MediaOpener fromDisk($disk)
-     * @method static \ProtoneMedia\LaravelFFMpeg\MediaOpener fromFilesystem(\Illuminate\Contracts\Filesystem\Filesystem $filesystem)
-     * @method static \ProtoneMedia\LaravelFFMpeg\MediaOpener open($path)
-     * @method static \ProtoneMedia\LaravelFFMpeg\MediaOpener openUrl($path, array $headers = [])
-     * @method static \ProtoneMedia\LaravelFFMpeg\MediaOpener cleanupTemporaryFiles()
-     * @see \ProtoneMedia\LaravelFFMpeg\MediaOpener
+     * @see MediaOpenerFactory
+     * @see FFMpegFake
      */
     class FFMpeg {
         /**
+         * Get a fresh snapshot of the compiled-in FFmpeg capabilities.
+         *
          * @static
          */
-        public static function new()
+        public static function capabilities()
         {
             /** @var \ProtoneMedia\LaravelFFMpeg\Support\MediaOpenerFactory $instance */
-            return $instance->new();
+            return $instance->capabilities();
         }
 
         /**
+         * Open a media file on the default disk.
+         *
          * @static
          */
-        public static function dynamicHLSPlaylist()
+        public static function open($path, $inputOptions = [])
         {
             /** @var \ProtoneMedia\LaravelFFMpeg\Support\MediaOpenerFactory $instance */
-            return $instance->dynamicHLSPlaylist();
+            return $instance->open($path, $inputOptions);
+        }
+
+        /**
+         * Open a media file at an HTTP(S) URL.
+         *
+         * @static
+         */
+        public static function openUrl($url, $headers = [], $download = false, $inputOptions = [])
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Support\MediaOpenerFactory $instance */
+            return $instance->openUrl($url, $headers, $download, $inputOptions);
+        }
+
+        /**
+         * Open an RTSP camera for a snapshot.
+         *
+         * @static
+         */
+        public static function openRtsp($url, $transport = 'tcp', $timeout = 15.0)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Support\MediaOpenerFactory $instance */
+            return $instance->openRtsp($url, $transport, $timeout);
+        }
+
+        /**
+         * Begin publishing a live HLS stream from the given URL.
+         *
+         * @static
+         */
+        public static function liveHls($url, $segmentDuration = 6.0, $window = 6)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Support\MediaOpenerFactory $instance */
+            return $instance->liveHls($url, $segmentDuration, $window);
+        }
+
+        /**
+         * Begin composing completed HLS presentations into one presentation.
+         *
+         * @static
+         */
+        public static function mergeHls($presentations)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Support\MediaOpenerFactory $instance */
+            return $instance->mergeHls($presentations);
+        }
+
+        /**
+         * Select the disk to open media from.
+         *
+         * @static
+         */
+        public static function disk($disk = null)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Support\MediaOpenerFactory $instance */
+            return $instance->disk($disk);
+        }
+
+        /**
+         * Get the fake the FFMpeg facade resolves to, if it is faked.
+         *
+         * @internal
+         * @static
+         */
+        public static function active()
+        {
+            return \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake::active();
+        }
+
+        /**
+         * Describe the media of the inputs that match the given patterns, ahead of earlier descriptions.
+         *
+         * @param array<string, FakeMedia> $inputs
+         * @return \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake
+         * @static
+         */
+        public static function describe($inputs)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->describe($inputs);
+        }
+
+        /**
+         * Fail the encoding of the exports that save to a path matching the given pattern.
+         *
+         * Without a number of times, every attempt fails. Otherwise, only that many attempts fail.
+         *
+         * @return \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake
+         * @static
+         */
+        public static function failSaving($path, $category = 'exit', $diagnostics = null, $times = null)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->failSaving($path, $category, $diagnostics, $times);
+        }
+
+        /**
+         * List the given names in the capabilities of the fake FFmpeg build, such as a hardware encoder.
+         *
+         * @param array<string, list<string>> $capabilities
+         * @return \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake
+         * @static
+         */
+        public static function withCapabilities($capabilities)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->withCapabilities($capabilities);
+        }
+
+        /**
+         * Get the names the fake FFmpeg build lists in the given capability category, besides its defaults.
+         *
+         * @return list<string>
+         * @internal
+         * @static
+         */
+        public static function addedCapabilities($category)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->addedCapabilities($category);
+        }
+
+        /**
+         * Throw for every input that no pattern, fake upload, earlier export or real image describes.
+         *
+         * @return \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake
+         * @static
+         */
+        public static function preventStrayMedia($prevent = true)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->preventStrayMedia($prevent);
+        }
+
+        /**
+         * Get the failure of an export with the given destinations, if one of them matches a failing pattern.
+         *
+         * @param list<array{disk: ?string, path: string}> $destinations
+         * @internal
+         * @static
+         */
+        public static function failureFor($destinations)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->failureFor($destinations);
+        }
+
+        /**
+         * Get the fake media FFmpeg reads at the given path in the given workspace.
+         *
+         * @internal
+         * @static
+         */
+        public static function mediaFor($path, $workspace)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->mediaFor($path, $workspace);
+        }
+
+        /**
+         * Answer the given FFmpeg or FFprobe command instead of running it.
+         *
+         * @return \ProtoneMedia\LaravelFFMpeg\Testing\array{exitCode: int, output: string, diagnostics: string, progress: list<float>}
+         * @internal
+         * @static
+         */
+        public static function process($command, $directory, $phase, $workspace, $destinations = [])
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->process($command, $directory, $phase, $workspace, $destinations);
+        }
+
+        /**
+         * Record an export the application saved.
+         *
+         * @internal
+         * @static
+         */
+        public static function recordSaved($builder, $path, $result)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->recordSaved($builder, $path, $result);
+        }
+
+        /**
+         * Replace the recorded result of an export with the result its builder returns to the application.
+         *
+         * Builders such as HLS exports and waveform peaks wrap the result of their export in their own.
+         *
+         * @internal
+         * @static
+         */
+        public static function recordResult($export, $result)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->recordResult($export, $result);
+        }
+
+        /**
+         * Record an export the application queued.
+         *
+         * @internal
+         * @static
+         */
+        public static function recordQueued($builder, $path, $queue)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->recordQueued($builder, $path, $queue);
+        }
+
+        /**
+         * Record a merged HLS presentation, such as the master playlist of a parallel HLS export.
+         *
+         * @internal
+         * @static
+         */
+        public static function recordMerge($merge, $path, $disk, $result)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->recordMerge($merge, $path, $disk, $result);
+        }
+
+        /**
+         * Record a live HLS session that ended, whether it completed, was cancelled or timed out.
+         *
+         * @internal
+         * @static
+         */
+        public static function recordLive($live, $disk, $source, $result)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->recordLive($live, $disk, $source, $result);
+        }
+
+        /**
+         * Get the exports that were saved, optionally only those matching the given path, properties or callback.
+         *
+         * @return Collection<int, RecordedExport>
+         * @static
+         */
+        public static function saved($export = null)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->saved($export);
+        }
+
+        /**
+         * Get the exports that were queued, optionally only those matching the given path, properties or callback.
+         *
+         * @return Collection<int, RecordedExport>
+         * @static
+         */
+        public static function queued($export = null)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->queued($export);
+        }
+
+        /**
+         * Assert an export matching the given path, properties or callback was saved.
+         *
+         * @static
+         */
+        public static function assertSaved($export)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->assertSaved($export);
+        }
+
+        /**
+         * Assert an export matching the given path, properties or callback was saved the given number of times.
+         *
+         * @static
+         */
+        public static function assertSavedTimes($export, $times = 1)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->assertSavedTimes($export, $times);
+        }
+
+        /**
+         * Assert no export matching the given path, properties or callback was saved.
+         *
+         * @static
+         */
+        public static function assertNotSaved($export)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->assertNotSaved($export);
+        }
+
+        /**
+         * Assert no exports were saved.
+         *
+         * @static
+         */
+        public static function assertNothingSaved()
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->assertNothingSaved();
+        }
+
+        /**
+         * Assert an export matching the given path, properties or callback was queued.
+         *
+         * @static
+         */
+        public static function assertQueued($export)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->assertQueued($export);
+        }
+
+        /**
+         * Assert an export matching the given path, properties or callback was queued the given number of times.
+         *
+         * @static
+         */
+        public static function assertQueuedTimes($export, $times = 1)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->assertQueuedTimes($export, $times);
+        }
+
+        /**
+         * Assert no export matching the given path, properties or callback was queued.
+         *
+         * @static
+         */
+        public static function assertNotQueued($export)
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->assertNotQueued($export);
+        }
+
+        /**
+         * Assert no exports were queued.
+         *
+         * @static
+         */
+        public static function assertNothingQueued()
+        {
+            /** @var \ProtoneMedia\LaravelFFMpeg\Testing\FFMpegFake $instance */
+            return $instance->assertNothingQueued();
         }
 
             }
