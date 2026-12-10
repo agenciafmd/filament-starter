@@ -48,6 +48,17 @@ header @pdf Cache-Control "public, max-age=31536000"
 }
 redir @indexphp-any {re.indexphpany.1}{re.indexphpany.2}{?query} 301
 
+# Redireciona /caminho/ para /caminho, como o .htaccess do Laravel, evitando conteúdo duplicado e
+# permitindo que o page cache (gravado sem a barra) seja servido. Diretórios que existem em public
+# ficam de fora. O caminho não pode começar com "//", "/\" ou espaço, para o Location não virar
+# outro host.
+@trailing-slash {
+	method GET HEAD
+	path_regexp trailingslash ^(/[^/\x5c\s][^\x00-\x1f\x7f]*?)/+$
+	not file {path}/
+}
+redir @trailing-slash {re.trailingslash.1}{?query} 301
+
 # Page cache (silber/page-cache, usado pelo laravel-turbo): serve o HTML gerado sem passar pelo PHP.
 # Só GET e HEAD, porque o file_server responde 405 aos outros métodos, e só sem query string,
 # porque o arquivo é nomeado pelo caminho (/blog?page=2 não pode receber o cache de /blog).
