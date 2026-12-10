@@ -2,9 +2,6 @@
 
 declare(strict_types=1);
 
-use Agenciafmd\Leads\LeadsPlugin;
-use Agenciafmd\Postal\PostalPlugin;
-use Agenciafmd\Settings\SettingsPlugin;
 use Filament\Support\Colors\Color;
 
 return [
@@ -46,12 +43,11 @@ return [
      */
     'domain' => env('ADMIX_DOMAIN'),
     /*
-     * Plugins whose package is not installed are skipped by the panel.
+     * Extra plugins of the panel. Installed packages that declare their plugin in
+     * extra.laravel.filament-admix-plugins of their composer.json are registered automatically.
      */
     'plugins' => [
-        LeadsPlugin::class,
-        PostalPlugin::class,
-        SettingsPlugin::class,
+        //
     ],
     'colors' => [
         'primary' => Color::Slate,
