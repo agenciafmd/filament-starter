@@ -459,12 +459,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/agenciafmd/laravel-turbo.git",
-                "reference": "f9f165303da51a7e797ed9a1df1d23569e5b6529"
+                "reference": "a733a747e40111cf9729a614516125f546fbd650"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/agenciafmd/laravel-turbo/zipball/f9f165303da51a7e797ed9a1df1d23569e5b6529",
-                "reference": "f9f165303da51a7e797ed9a1df1d23569e5b6529",
+                "url": "https://api.github.com/repos/agenciafmd/laravel-turbo/zipball/a733a747e40111cf9729a614516125f546fbd650",
+                "reference": "a733a747e40111cf9729a614516125f546fbd650",
                 "shasum": ""
             },
             "require": {
@@ -504,8 +504,8 @@
                 "issues": "https://github.com/agenciafmd/laravel-turbo/issues",
                 "source": "https://github.com/agenciafmd/laravel-turbo/tree/master"
             },
-            "time": "2026-10-15T19:37:37+00:00",
-            "published-time": "2026-10-20T14:06:00+00:00"
+            "time": "2026-12-10T02:22:11+00:00",
+            "published-time": "2026-12-10T02:39:07+00:00"
         },
         {
             "name": "anourvalar/eloquent-serialize",
