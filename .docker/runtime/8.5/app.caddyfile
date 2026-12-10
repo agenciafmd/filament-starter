@@ -49,10 +49,12 @@ header @pdf Cache-Control "public, max-age=31536000"
 redir @indexphp-any {re.indexphpany.1}{re.indexphpany.2}{?query} 301
 
 # Page cache (silber/page-cache, usado pelo laravel-turbo): serve o HTML gerado sem passar pelo PHP.
-# Só GET e HEAD, porque o file_server responde 405 aos outros métodos.
+# Só GET e HEAD, porque o file_server responde 405 aos outros métodos, e só sem query string,
+# porque o arquivo é nomeado pelo caminho (/blog?page=2 não pode receber o cache de /blog).
 @pagecache-home {
 	method GET HEAD
 	path /
+	expression {query} == ""
 	file /page-cache/pc__index__pc.html
 }
 rewrite @pagecache-home /page-cache/pc__index__pc.html
@@ -60,6 +62,7 @@ rewrite @pagecache-home /page-cache/pc__index__pc.html
 @pagecache {
 	method GET HEAD
 	not path /
+	expression {query} == ""
 	file /page-cache{path}.html /page-cache{path}.json
 }
 rewrite @pagecache {file_match.relative}
