@@ -263,7 +263,8 @@
         ],
         "update:requirements": [
             "composer bump",
-            "npx npm-check-updates -u"
+            "npx npm-check-updates -u",
+            "npm install"
         ],
         "lint": [
             "rector",
