@@ -8,7 +8,8 @@
         "webp": "node resources/js/utilities/webp.js",
         "pwa": "node resources/js/utilities/create-manifest.js",
         "lint": "prettier --write resources/",
-        "test:lint": "prettier --check resources/",
+        "test:lint": "prettier --check resources/ && npm run test:lock",
+        "test:lock": "node resources/js/utilities/check-lock.js",
         "build:filament": "vite build --config vite.admix.config.js",
         "checklist-frontend": "node resources/js/utilities/checklist-frontend.js",
         "postinstall": "playwright install chromium"
